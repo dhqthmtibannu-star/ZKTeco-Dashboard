@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Biometric Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 style="font-size: 2.2rem; margin-bottom: 0.2rem;">District HeadQuarter Hospital MTI Bannu</h1>
+            <h2 style="font-size: 1.4rem; color: var(--text-primary); margin: 0 0 0.5rem 0; font-weight: 600;">Employees Attendance Report for the month of May — Departmental View</h2>
+            <p style="font-size: 1.1rem; color: var(--accent); margin-bottom: 1rem; font-weight: 600;">
+                Prepared By: Arsalan Khan (Network Administrator / Incharge IT Department DHQ)
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                * Working days: Monday to Friday. Eid Holidays (May 26 - May 29) are excluded from total working days.
+            </p>
+            <div style="margin-top: 15px; margin-bottom: 5px;">
+                <a href="Employees Attandance summary.html" style="color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border); padding: 5px 15px; border-radius: 999px; transition: all 0.2s; margin-right: 5px;">May 2026</a>
+                <a href="dept_dashboard.html" style="color: var(--text-primary); text-decoration: none; border: 1px solid var(--accent); background-color: rgba(56, 189, 248, 0.1); padding: 5px 15px; border-radius: 999px; transition: all 0.2s; margin-right: 5px;">May Dept</a>
+                <a href="Employees Attandance summary June.html" style="color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border); padding: 5px 15px; border-radius: 999px; transition: all 0.2s; margin-right: 5px;">June 1-15</a>
+                <a href="dept_dashboard_june.html" style="color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border); padding: 5px 15px; border-radius: 999px; transition: all 0.2s;">June Dept</a>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <h3>Total Departments</h3>
+                <p id="totalDepts">0</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Best Performing Dept</h3>
+                <p id="bestDept">-</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Largest Department</h3>
+                <p id="largestDept">-</p>
+            </div>
+        </div>
+
+        <div class="charts-grid" style="grid-template-columns: 1fr 1fr; max-width: 100%;">
+            <div class="chart-container">
+                <h3>Average Attendance by Department (%)</h3>
+                <canvas id="deptAvgChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Staff Count by Department</h3>
+                <canvas id="deptCountChart"></canvas>
+            </div>
+        </div>
+
+        <div class="data-table-container">
+            <h3>Department Breakdown</h3>
+            <div class="search-container" style="margin-bottom: 1rem;">
+                <input type="text" id="deptSearchInput" placeholder="Search by Department Name..." style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid var(--border); background-color: var(--bg-card); color: var(--text-primary);">
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="deptRosterTable">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Department</th>
+                            <th>Staff Count</th>
+                            <th>Avg Attendance %</th>
+                            <th>Total C/In</th>
+                            <th>Total C/Out</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="dept_data.js"></script>
+    <script src="dept_app.js"></script>
+</body>
+</html>
